@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+# Eval12 TCP RF=3 hardware A/B repeat on node4-node7.  Source the exact
+# node0-node3 TCP configuration first, then replace only the active topology.
+
+EVAL12_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL12_CONFIG_DIR/config.formal_tcp_rf3.cloudlab"
+
+NOFDB_EVAL_CLIENT="${NOFDB_EVAL_NODES[4]}"
+NOFDB_EVAL_CLIENT_IP="${NOFDB_EVAL_NODE_INTERNAL_IPS[4]}"
+NOFDB_EVAL_SERVERS=(
+  "${NOFDB_EVAL_NODES[5]}"
+  "${NOFDB_EVAL_NODES[6]}"
+  "${NOFDB_EVAL_NODES[7]}"
+)
+NOFDB_EVAL_SERVER_IPS=(
+  "${NOFDB_EVAL_NODE_INTERNAL_IPS[5]}"
+  "${NOFDB_EVAL_NODE_INTERNAL_IPS[6]}"
+  "${NOFDB_EVAL_NODE_INTERNAL_IPS[7]}"
+)
+
+NOFDB_FULL_RPC_YCSB_CLIENT="$NOFDB_EVAL_CLIENT"
+NOFDB_FULL_RPC_YCSB_CLIENT_IP="$NOFDB_EVAL_CLIENT_IP"
+NOFDB_FULL_RPC_ALL_SERVER_HOSTS=("${NOFDB_EVAL_SERVERS[@]}")
+NOFDB_FULL_RPC_ALL_SERVER_IPS=("${NOFDB_EVAL_SERVER_IPS[@]}")
+
+NOFDB_EVAL_INTERNAL_SSH_NODES=(
+  "$NOFDB_EVAL_CLIENT"
+  "${NOFDB_EVAL_SERVERS[@]}"
+)
+NOFDB_EVAL_INTERNAL_SSH_NODE_INTERNAL_IPS=(
+  "$NOFDB_EVAL_CLIENT_IP"
+  "${NOFDB_EVAL_SERVER_IPS[@]}"
+)
+
+# Keep destructive rewrite/prewrite operations on the same pool as the
+# workload. The sourced pool-A configuration otherwise retains node0-node3.
+NOFDB_EVAL_PREWRITE_TARGETS=(
+  "node4|${NOFDB_EVAL_NODES[4]}|${NOFDB_EVAL_NODE_DATA_DEVICES[4]}"
+  "node5|${NOFDB_EVAL_NODES[5]}|${NOFDB_EVAL_NODE_DATA_DEVICES[5]}"
+  "node6|${NOFDB_EVAL_NODES[6]}|${NOFDB_EVAL_NODE_DATA_DEVICES[6]}"
+  "node7|${NOFDB_EVAL_NODES[7]}|${NOFDB_EVAL_NODE_DATA_DEVICES[7]}"
+)
+
+NOFDB_EVAL_NOFDB_FULL_RPC_CASE=tcp

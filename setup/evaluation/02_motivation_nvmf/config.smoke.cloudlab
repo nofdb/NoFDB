@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=config.cloudlab
+source "$CONFIG_DIR/config.cloudlab"
+
+NOFDB_EVAL_THREAD_SWEEP=(1)
+NOFDB_EVAL_FIO_RUNTIME_SECONDS="5"
+NOFDB_EVAL_FIO_ROUND_PAUSE_SECONDS="1"

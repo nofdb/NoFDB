@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# Restart config for RF=3 after r03 showed server round log collection can
+# dominate wall time. Client-side YCSB output is still collected for summaries;
+# server logs can be collected manually for failure diagnostics.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.rubbledb_paper_current_rf3_r03.cloudlab"
+
+NOFDB_EVAL_RUBBLEDB_COLLECT_SERVER_LOGS=0

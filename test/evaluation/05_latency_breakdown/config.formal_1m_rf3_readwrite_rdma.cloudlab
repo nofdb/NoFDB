@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+# Experiment 05 RF=3 read/write formal retest on the RDMA pool.
+#
+# This config reuses the accepted 100K RF=3 read/write topology and collection
+# logic, but increases both load and run scale to 1M operations and samples the
+# final 10K operations.  The late window avoids early read samples that can be
+# dominated by warm cache or memtable state.
+
+EVAL05_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL05_CONFIG_DIR/config.formal_100k_rf3_readwrite_rdma.cloudlab"
+
+NOFDB_EVAL_NOFDB_FULL_RPC_CONFIG="$EVAL05_CONFIG_DIR/config.formal_1m_rf3_readwrite_rdma.cloudlab"
+
+NOFDB_FULL_RPC_RECORD_COUNT=1000000
+NOFDB_FULL_RPC_OPERATION_COUNT=1000000
+NOFDB_FULL_RPC_LATENCY_SAMPLE_START_OP=990001
+NOFDB_FULL_RPC_LATENCY_SAMPLE_COUNT=10000
+NOFDB_FULL_RPC_COLLECT_REMOTE_SUMMARY_ONLY=0
+NOFDB_FULL_RPC_COLLECT_RAW_LATENCY_TSV=1
+NOFDB_FULL_RPC_COLLECT_TSV_SIZE_LIMIT=128M
+NOFDB_FULL_RPC_COLLECT_STAGE_OUTPUTS=0
+
+NOFDB_EVAL_BRPC_ROCKSDB_RECORD_COUNT=1000000
+NOFDB_EVAL_BRPC_ROCKSDB_OPERATION_COUNT=1000000
+NOFDB_EVAL_BRPC_ROCKSDB_SAMPLE_START_OP=990001
+NOFDB_EVAL_BRPC_ROCKSDB_SAMPLE_LIMIT=10000
+NOFDB_EVAL_BRPC_ROCKSDB_COLLECT_MODE=skip
+NOFDB_EVAL_SCP_FILE_TIMEOUT_SECONDS=900

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="NoFDB Avatar">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111B33"/>
+      <stop offset="100%" stop-color="#0B1222"/>
+    </linearGradient>
+    <linearGradient id="fastTrackGrad" x1="394" y1="260" x2="630" y2="764" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="52%" stop-color="#2B95F6"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep midnight slate background -->
+  <rect width="1024" height="1024" fill="url(#bgGrad)"/>
+
+  <!-- Left storage pillar (upper & lower blocks) -->
+  <path d="M 260,256 H 342 A 24,24 0 0 1 366,280 V 498 H 236 V 280 A 24,24 0 0 1 260,256 Z" fill="#FFFFFF"/>
+  <path d="M 236,526 H 366 V 744 A 24,24 0 0 1 342,768 H 260 A 24,24 0 0 1 236,744 Z" fill="#FFFFFF"/>
+
+  <!-- NVMe-oF Fast-Track diagonal bridge -->
+  <polygon points="394,260 630,578 630,764 394,446" fill="url(#fastTrackGrad)"/>
+
+  <!-- Right storage pillar (upper & lower blocks) -->
+  <path d="M 682,256 H 764 A 24,24 0 0 1 788,280 V 498 H 658 V 280 A 24,24 0 0 1 682,256 Z" fill="#FFFFFF"/>
+  <path d="M 658,526 H 788 V 744 A 24,24 0 0 1 764,768 H 682 A 24,24 0 0 1 658,744 Z" fill="#FFFFFF"/>
+</svg>

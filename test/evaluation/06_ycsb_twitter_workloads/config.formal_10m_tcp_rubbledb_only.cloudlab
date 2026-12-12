@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+
+# Evaluation 06 RubbleDB-only YCSB formal-candidate retest on the TCP pool.
+# This config is intended to be run directly with run_ycsb.sh. Do not use the
+# formal 10M driver when prewrite must be skipped, because that driver performs
+# pool-level prewrite before launching the workload.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.formal_10m_tcp_baselines.cloudlab"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=0
+NOFDB_EVAL_RUN_DEPART_BASELINE=0
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=1
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=0
+
+NOFDB_EVAL_RUBBLEDB_REPLICATION_FACTORS=(2 3)
+NOFDB_EVAL_RUBBLEDB_CLIENT_THREAD_SWEEP=(16)
+NOFDB_EVAL_RUBBLEDB_KV_SIZES=(1024)
+NOFDB_EVAL_RUBBLEDB_RECORD_COUNT=10000000
+NOFDB_EVAL_RUBBLEDB_OPERATION_COUNT=10000000
+NOFDB_EVAL_RUBBLEDB_PHASES=(load run)
+NOFDB_EVAL_RUBBLEDB_CPU_ACCOUNTING=1
+NOFDB_EVAL_RUBBLEDB_FULL_STACK_CPU_ACCOUNTING=1
+NOFDB_EVAL_RUBBLEDB_PRESERVE_AFTER_RUN=1
+NOFDB_EVAL_RUBBLEDB_WORKLOAD_PROFILE_SET=standard_ycsb
+
+# The stage syncs eval.sh/load.sh/run.sh and accounting helpers explicitly.
+# Keep the expensive full RubbleDB source sync disabled for this retest.
+NOFDB_EVAL_RUBBLEDB_SKIP_SOURCE_SYNC=1

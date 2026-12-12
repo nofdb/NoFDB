@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+# Retry/continuation config for Experiment 05 BlobFS+rep-bdev RDMA RF=3 only.
+#
+# Use this after the main RDMA run has already collected NoFDB RDMA,
+# bRPC+RocksDB RPC-rep RDMA, and BlobFS RF=2 data.
+
+EVAL05_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL05_CONFIG_DIR/config.formal_100k_rdma.cloudlab"
+
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=1
+
+NOFDB_EVAL_BRPC_ROCKSDB_VARIANTS=(
+  brpc_rocksdb_blobfs_rep_bdev_rdma
+)
+NOFDB_EVAL_BRPC_ROCKSDB_REPLICATION_FACTORS=(3)
+NOFDB_EVAL_BRPC_ROCKSDB_CLIENT_THREAD_SWEEP=(1)
+
+# The storage stack can transiently reject control-plane SSH/TCP probes just
+# after target/server launch. Keep strict health gates, but tolerate short
+# startup jitter before failing the formal point.
+NOFDB_EVAL_BRPC_ROCKSDB_HEALTH_RETRY_ATTEMPTS=5
+NOFDB_EVAL_BRPC_ROCKSDB_HEALTH_RETRY_DELAY_SECONDS=12

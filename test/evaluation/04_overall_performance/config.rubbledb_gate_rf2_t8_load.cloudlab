@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+# RubbleDB RF=2/thread=8 load-only gate before resuming the paper-current
+# matrix. This uses the paper-current durability/consistency settings, but does
+# not preserve live processes after load and does not enable diagnostic mutex
+# instrumentation.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.rubbledb_paper_current.cloudlab"
+
+NOFDB_EVAL_RUBBLEDB_REPLICATION_FACTORS=(2)
+NOFDB_EVAL_RUBBLEDB_CLIENT_THREAD_SWEEP=(8)
+NOFDB_EVAL_RUBBLEDB_PHASES=(load)
+
+NOFDB_EVAL_RUBBLEDB_ALLOW_BREAKDOWN_LOAD_ONLY=1
+NOFDB_EVAL_RUBBLEDB_PRESERVE_AFTER_LOAD=0
+NOFDB_EVAL_RUBBLEDB_MUTEX_DEBUG=0
+
+# Source-sync this gate so local RubbleDB/YCSB harness fixes are exercised
+# before committing or promoting the remaining matrix.
+NOFDB_EVAL_RUBBLEDB_SKIP_SOURCE_SYNC=1
+
+NOFDB_EVAL_RUBBLEDB_DIAG=1
+NOFDB_EVAL_RUBBLEDB_STATUS_INTERVAL_MS=1000
+NOFDB_EVAL_RUBBLEDB_SLOW_PUT_MS=1000
+NOFDB_EVAL_RUBBLEDB_PHASE_TIMEOUT_SECONDS=3600

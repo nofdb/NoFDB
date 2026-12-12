@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+# Retry/completion config for the Experiment 04 one-thread formal run.
+# Cassandra and DEPART may already be complete; this runs only RubbleDB with
+# the same RF=2/RF=3, 1M load/read-run, sync/durable settings.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.formal_t1_1m_baselines.cloudlab"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=0
+NOFDB_EVAL_RUN_DEPART_BASELINE=0
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=1
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=0

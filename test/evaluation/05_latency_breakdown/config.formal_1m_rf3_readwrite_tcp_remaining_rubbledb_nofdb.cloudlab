@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+# Experiment 05 formal 1M RF=3 continuation on the TCP pool.
+#
+# Cassandra and DEPART completed in the synchronized timestamp retest.  This
+# config reruns only the remaining TCP-pool systems: RubbleDB and NoFDB TCP.
+
+EVAL05_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL05_CONFIG_DIR/config.formal_1m_rf3_readwrite_tcp.cloudlab"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=0
+NOFDB_EVAL_RUN_DEPART_BASELINE=0
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=1
+NOFDB_EVAL_RUN_NOFDB=1
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=0
+
+NOFDB_EVAL_RUBBLEDB_COLLECT_MODE=skip
+NOFDB_EVAL_STAGES=(
+  "stages/run_rubbledb.sh"
+  "stages/run_nofdb.sh"
+)

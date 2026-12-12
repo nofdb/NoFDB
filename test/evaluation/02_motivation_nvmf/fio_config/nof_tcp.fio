@@ -1,0 +1,13 @@
+[global]
+ioengine=libaio
+thread=1
+group_reporting=1
+direct=1
+verify=0
+time_based=1
+ramp_time=0
+iodepth=1
+
+[tcp-randwrite]
+filename=/dev/nvme1n1
+rw=randwrite

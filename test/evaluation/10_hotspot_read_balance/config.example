@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+EVAL10_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+NOFDB_EVAL_STAGES=(
+  "stages/run_nofdb_hotspot.sh"
+  "stages/normalize.sh"
+  "stages/plot.sh"
+)
+
+NOFDB_EVAL_RUN_NOFDB=1
+NOFDB_EVAL_NOFDB_FULL_RPC_CONFIG="$EVAL10_CONFIG_DIR/config.formal_rdma.cloudlab"
+NOFDB_EVAL_NOFDB_FULL_RPC_CASE=rdma

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+# Evaluation 09 formal continuation config for retesting only the local SPDK
+# bdev reference. It keeps the Eval09 SPDK matrix unchanged, but pins the run
+# to the local_spdk_bdev lane on node4 so that KV/LSM-tree methods remain
+# untouched.
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=config.example
+source "$SCRIPT_DIR/config.example"
+
+NOFDB_EVAL09_MODE=formal
+NOFDB_EVAL09_METHODS=(local_spdk_bdev)
+NOFDB_EVAL09_NODE_INDICES=(4)
+
+NOFDB_EVAL_PREWRITE_TARGETS=(
+  "node4|${NOFDB_EVAL_NODES[4]}|${NOFDB_EVAL_NODE_DATA_DEVICES[4]}"
+)

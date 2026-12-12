@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+# RF=2/thread=16 rerun for complete monitor-based CPU collection.
+# The first RF=2/thread=16 run completed throughput/latency, but one load-phase
+# server monitor log was not collected after the old server-log transfer issue.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.rubbledb_paper_current_rf2_t16.cloudlab"
+
+NOFDB_EVAL_RUBBLEDB_SKIP_SOURCE_SYNC=1
+NOFDB_EVAL_RUBBLEDB_COLLECT_SERVER_LOGS=0
+NOFDB_EVAL_RUBBLEDB_COLLECT_SERVER_MONITORS=1

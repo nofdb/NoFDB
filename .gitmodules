@@ -1,0 +1,19 @@
+[submodule "deps/brpc-nofdb"]
+	path = deps/brpc-nofdb
+	url = https://github.com/nofdb/brpc-nofdb.git
+[submodule "deps/ycsb-nofdb"]
+	path = deps/ycsb-nofdb
+	url = https://github.com/nofdb/ycsb-nofdb.git
+[submodule "deps/rocksdb-nofdb"]
+	path = deps/rocksdb-nofdb
+	url = https://github.com/nofdb/rocksdb-nofdb.git
+[submodule "deps/spdk-nofdb"]
+	path = deps/spdk-nofdb
+	url = https://github.com/nofdb/spdk-nofdb.git
+	branch = main
+[submodule "deps/depart-nofdb"]
+	path = deps/depart-nofdb
+	url = https://github.com/nofdb/depart-nofdb.git
+[submodule "deps/rubbledb-nofdb"]
+	path = deps/rubbledb-nofdb
+	url = https://github.com/nofdb/rubbledb-nofdb.git

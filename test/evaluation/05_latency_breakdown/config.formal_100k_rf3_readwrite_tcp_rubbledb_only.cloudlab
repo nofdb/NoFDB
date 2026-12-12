@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+
+# Retry/continuation config for Experiment 05 RF=3 read/write supplement on
+# the TCP pool.  It reruns only RubbleDB after fixing the READ-side GET and RPC
+# tracing path; other systems keep their existing paper-current data.
+
+EVAL05_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL05_CONFIG_DIR/config.formal_100k_rf3_readwrite_tcp.cloudlab"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=0
+NOFDB_EVAL_RUN_DEPART_BASELINE=0
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=1
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=0
+
+# Keep only the run/read client-carried breakdown rows for this one-system
+# repair run.  The load phase is needed only to prepare the DB image, and its
+# breakdown files are too large to pull over the CloudLab public link.
+NOFDB_EVAL_RUBBLEDB_COLLECT_CLIENT_LIGHT=1
+NOFDB_EVAL_RUBBLEDB_COLLECT_CLIENT_BREAKDOWN_LIGHT=1
+NOFDB_EVAL_RUBBLEDB_COLLECT_BREAKDOWN_PHASES="run"
+NOFDB_EVAL_RUBBLEDB_COLLECT_SERVER_LOGS=0
+NOFDB_EVAL_RUBBLEDB_COLLECT_SERVER_MONITORS=0
+
+# RubbleDB read/write breakdown files are larger than Cassandra/DEPART because
+# the client carries DB-node spans back through gRPC.  Use smaller chunks and a
+# longer per-chunk timeout so collection does not fail on a slow CloudLab public
+# link.
+NOFDB_EVAL_SCP_FILE_CHUNK_BYTES=1048576
+NOFDB_EVAL_SCP_FILE_TIMEOUT_SECONDS=300

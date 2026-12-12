@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+# RubbleDB paper-current continuation for the remaining RF=2/thread=16 point.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.rubbledb_paper_current.cloudlab"
+
+NOFDB_EVAL_RUBBLEDB_REPLICATION_FACTORS=(2)
+NOFDB_EVAL_RUBBLEDB_CLIENT_THREAD_SWEEP=(16)
+NOFDB_EVAL_RUBBLEDB_PHASES=(load run)
+
+# Use the local repaired RubbleDB source until the submodule changes are
+# committed and pulled by the CloudLab checkout.
+NOFDB_EVAL_RUBBLEDB_SKIP_SOURCE_SYNC=1

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+# Experiment 04 NoFDB A2 native RPC/TCP optimization reproduction.
+# Inherits the A1 endpoint/priority setup and keeps NVMe-oF replicas enabled.
+# A2 changes only the native RPC/TCP path:
+#   - actual socket option logging in code;
+#   - client read-first polling in code;
+#   - request/response output frame reuse in code;
+#   - explicit RPC socket buffers for this reproduction.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.nofdb_full_rpc_a1_tcp_rf2_t1_1m.cloudlab"
+
+NOFDB_EVAL_NOFDB_FULL_RPC_CONFIG="$CONFIG_DIR/config.nofdb_full_rpc_a2_tcp_rpcopt_rf2_t1_1m.cloudlab"
+
+NOFDB_FULL_RPC_STORAGE_LOCAL_ONLY=0
+NOFDB_FULL_RPC_BACKGROUND_REPLICA_MODE=replicated
+NOFDB_FULL_RPC_OWNER_SOCKET_RCVBUF_BYTES=262144
+NOFDB_FULL_RPC_OWNER_SOCKET_SNDBUF_BYTES=262144

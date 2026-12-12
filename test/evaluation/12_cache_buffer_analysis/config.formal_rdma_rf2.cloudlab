@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+EVAL12_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL12_CONFIG_DIR/config.formal_rdma_rf3.cloudlab"
+
+NOFDB_FULL_RPC_REPLICATION_FACTORS="2"

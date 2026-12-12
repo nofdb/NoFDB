@@ -1,0 +1,23 @@
+.idea/
+.vscode/
+.DS_Store
+/1
+
+build/
+Testing/
+tmp/
+__pycache__/
+*.py[cod]
+
+data/
+doc/
+paper/
+
+# Plot source and documentation are tracked; generated assets stay local.
+plot/**/*.csv
+plot/**/*.tsv
+plot/**/*.pdf
+plot/**/*.png
+plot/**/*.svg
+setup/.github_token
+setup/manifest*.xml

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=config.upstream_brpc_thread1_base.cloudlab
+source "$CONFIG_DIR/config.upstream_brpc_thread1_base.cloudlab"
+
+NOFDB_EVAL_BRPC_ROCKSDB_USE_RDMA="false"

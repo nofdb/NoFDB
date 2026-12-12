@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.cloudlab"
+
+# S3 Full NoFDB breakdown is a diagnostic run, not a paper-current
+# performance result. Keep the first pass single-threaded so RPC/handler/DB
+# proportions can be compared with the accepted S3 coarse run.
+NOFDB_EVAL_CLIENT_THREAD_SWEEP=(1)
+
+NOFDB_EVAL_NOFDB_DIAGNOSTICS_BUILD=1
+NOFDB_EVAL_NOFDB_DIAG_LEVEL=off
+NOFDB_EVAL_NOFDB_REQUEST_TRACE=1
+NOFDB_EVAL_NOFDB_REQUEST_TRACE_SAMPLE_RATE=100
+NOFDB_EVAL_NOFDB_REQUEST_TRACE_MAX_EVENTS=200000
+NOFDB_EVAL_NOFDB_SERVER_BINARY_CHECKS=(nofdb_full_server)

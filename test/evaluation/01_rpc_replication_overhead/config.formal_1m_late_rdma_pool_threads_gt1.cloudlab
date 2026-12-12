@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+# Experiment 01 continuation after Experiment 05 has produced the RF=3/thread=1
+# RPC-rep row.  This RDMA-pool half-run collects only bRPC+RocksDB RPC-rep
+# threads > 1.
+
+EVAL01_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+EVAL01_REPO_ROOT="$(cd "$EVAL01_CONFIG_DIR/../../.." && pwd)"
+source "$EVAL01_CONFIG_DIR/config.formal_1m_late_rdma_pool.cloudlab"
+
+NOFDB_EVAL_BASELINE_CLIENT_THREAD_SWEEP=(2 4 8 16)
+NOFDB_EVAL_BRPC_ROCKSDB_THREAD_SWEEP=(2 4 8 16)
+
+NOFDB_EVAL_01_THREAD1_METRICS="${NOFDB_EVAL_01_THREAD1_METRICS:-$EVAL01_REPO_ROOT/data/evaluation/05_latency_breakdown/paper_current/latency_breakdown.tsv}"
+NOFDB_EVAL_LATENCY_BREAKDOWN_REQUIRE_COMPLETE_OPS=10000

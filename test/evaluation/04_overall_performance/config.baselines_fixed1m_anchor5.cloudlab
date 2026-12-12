@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+# Experiment 04 formal baseline config for the averaged paper matrix.
+# Run this config three times with different run ids, then average the three
+# raw runs in prepare_paper_current.py.
+#
+# Matrix:
+#   systems: Cassandra, DEPART, RubbleDB
+#   RF: 2, 3
+#   threads: 1, 2, 4, 8, 16
+#   recordcount = operationcount = 1,000,000 for every point
+#
+# Repeat policy:
+#   Do not encode the repeat index in round names. Use separate top-level
+#   run ids, e.g.:
+#     20260619_eval04_baselines_fixed1m_anchor5_r01
+#     20260619_eval04_baselines_fixed1m_anchor5_r02
+#     20260619_eval04_baselines_fixed1m_anchor5_r03
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.baselines_fixed1m_threads1_16.cloudlab"
+
+NOFDB_EVAL_BASELINE_CLIENT_THREAD_SWEEP=(1 2 4 8 16)
+NOFDB_EVAL_RUBBLEDB_CLIENT_THREAD_SWEEP=(1 2 4 8 16)

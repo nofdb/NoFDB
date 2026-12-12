@@ -1,0 +1,479 @@
+#!/usr/bin/env bash
+
+# Root CloudLab config for TACO revision experiments.
+# Source of truth: setup/manifest2.xml.
+# This file is independent from setup/evaluation/config.cloudlab.
+# This file uses bash arrays and must be sourced by bash runners.
+
+NOFDB_REVISION_USER="cooliang"
+NOFDB_REVISION_HOME="/users/cooliang/setups"
+NOFDB_REVISION_OUTPUT_ROOT="/users/cooliang/outputs/nofdb_revision"
+NOFDB_REVISION_DATA_ROOT="/users/cooliang/data/nofdb_revision"
+NOFDB_REVISION_REMOTE_REPO="${NOFDB_REVISION_HOME}/NoFDB"
+
+NOFDB_REVISION_MANIFEST_PATH="setup/manifest2.xml"
+NOFDB_REVISION_CLOUDLAB_SITE="clemson.cloudlab.us"
+NOFDB_REVISION_INTERNAL_NETWORK_CIDR="192.168.1.0/24"
+NOFDB_REVISION_ALLOWED_TEST_IP_PREFIXES=("192.168.1.")
+
+NOFDB_REVISION_ACTIVE_NODE_NAMES=(
+  "node4"
+  "node5"
+  "node6"
+  "node7"
+)
+
+NOFDB_REVISION_ACTIVE_NODE_ALIASES=(
+  "rev-node-a"
+  "rev-node-b"
+  "rev-node-c"
+  "rev-node-d"
+)
+
+NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS=(
+  "clnode332.clemson.cloudlab.us"
+  "clnode389.clemson.cloudlab.us"
+  "clnode364.clemson.cloudlab.us"
+  "clnode390.clemson.cloudlab.us"
+)
+
+NOFDB_REVISION_ACTIVE_NODE_PUBLIC_HOSTS=(
+  "node4.nofdb-8.nof-rep-PG0.clemson.cloudlab.us"
+  "node5.nofdb-8.nof-rep-PG0.clemson.cloudlab.us"
+  "node6.nofdb-8.nof-rep-PG0.clemson.cloudlab.us"
+  "node7.nofdb-8.nof-rep-PG0.clemson.cloudlab.us"
+)
+
+NOFDB_REVISION_ACTIVE_NODE_PUBLIC_IPS=(
+  "130.127.134.119"
+  "130.127.134.176"
+  "130.127.134.151"
+  "130.127.134.177"
+)
+
+NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS=(
+  "192.168.1.5"
+  "192.168.1.6"
+  "192.168.1.7"
+  "192.168.1.8"
+)
+
+NOFDB_REVISION_ALLOWED_TEST_IPS=(
+  "192.168.1.5"
+  "192.168.1.6"
+  "192.168.1.7"
+  "192.168.1.8"
+)
+
+NOFDB_REVISION_CLIENT_ALIAS="rev-node-a"
+NOFDB_REVISION_CLIENT_HOST="${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[0]}"
+NOFDB_REVISION_CLIENT_IP="${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[0]}"
+
+NOFDB_REVISION_REPLICA_ALIASES=(
+  "rev-node-b"
+  "rev-node-c"
+  "rev-node-d"
+)
+
+NOFDB_REVISION_REPLICA_HOSTS=(
+  "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[1]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[2]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[3]}"
+)
+
+NOFDB_REVISION_REPLICA_IPS=(
+  "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[1]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[2]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[3]}"
+)
+
+NOFDB_REVISION_ACTIVE_NODE_INTERNAL_NETDEVS=(
+  "ens1"
+  "ens1"
+  "ens1"
+  "ens1"
+)
+
+NOFDB_REVISION_ACTIVE_NODE_INTERNAL_RDMA_DEVS=(
+  "rocep195s0"
+  "rocep195s0"
+  "rocep195s0"
+  "rocep195s0"
+)
+
+NOFDB_REVISION_ACTIVE_NODE_INTERNAL_RDMA_BDFS=(
+  "0000:c3:00.0"
+  "0000:c3:00.0"
+  "0000:c3:00.0"
+  "0000:c3:00.0"
+)
+
+NOFDB_REVISION_MLX_DEVICE="DEPRECATED_USE_NODE_INTERNAL_RDMA_DEV"
+NOFDB_REVISION_SSH_OPTS="-o BatchMode=yes -o ConnectTimeout=20 -o ConnectionAttempts=3 -o ServerAliveInterval=5 -o ServerAliveCountMax=2 -o StrictHostKeyChecking=accept-new"
+NOFDB_REVISION_SPDK_ROOT="${NOFDB_REVISION_REMOTE_REPO}/deps/spdk-nofdb"
+NOFDB_REVISION_NVMF_TRANSPORT="RDMA"
+NOFDB_REVISION_NVMF_PORT="4420"
+NOFDB_REVISION_NVMF_HOST_PORT_BASE="55000"
+NOFDB_REVISION_SPDK_TARGET_BDF="DEPRECATED_USE_NODE_DATA_BDF"
+NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS=(
+  "0000:44:00.0"
+  "0000:44:00.0"
+  "0000:44:00.0"
+  "0000:43:00.0"
+)
+NOFDB_REVISION_CLIENT_DATA_BDF="${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[0]}"
+NOFDB_REVISION_REPLICA_DATA_BDFS=(
+  "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[1]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[2]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[3]}"
+)
+NOFDB_REVISION_BDEV_GATE_NODE_ALIASES=(
+  "rev-node-a"
+  "rev-node-b"
+  "rev-node-c"
+)
+NOFDB_REVISION_BDEV_GATE_NODE_HOSTS=(
+  "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[0]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[1]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[2]}"
+)
+NOFDB_REVISION_BDEV_GATE_NODE_IPS=(
+  "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[0]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[1]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[2]}"
+)
+NOFDB_REVISION_BDEV_GATE_NODE_DATA_BDFS=(
+  "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[0]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[1]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[2]}"
+)
+NOFDB_REVISION_BDEV_GATE_PRIMARY_CLIENT_ALIAS="rev-node-a"
+NOFDB_REVISION_BDEV_GATE_STANDBY_ALIAS="rev-node-d"
+NOFDB_REVISION_BDEV_GATE_NVME_BASELINE_ALIAS="rev-node-d"
+NOFDB_REVISION_BDEV_GATE_NVME_BASELINE_HOST="${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[3]}"
+NOFDB_REVISION_BDEV_GATE_NVME_BASELINE_IP="${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[3]}"
+NOFDB_REVISION_BDEV_GATE_NVME_BASELINE_BDF="${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[3]}"
+NOFDB_REVISION_BDEV_GATE_NVMF_BASELINE_NODE_ALIASES=(
+  "rev-node-a"
+  "rev-node-b"
+  "rev-node-c"
+)
+NOFDB_REVISION_BDEV_GATE_NVMF_BASELINE_NODE_HOSTS=(
+  "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[0]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[1]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[2]}"
+)
+NOFDB_REVISION_BDEV_GATE_NVMF_BASELINE_NODE_IPS=(
+  "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[0]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[1]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[2]}"
+)
+NOFDB_REVISION_BDEV_GATE_NVMF_BASELINE_NODE_DATA_BDFS=(
+  "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[0]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[1]}"
+  "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[2]}"
+)
+NOFDB_REVISION_BDEV_GATE_ROTATIONS=(
+  "rev-node-a rev-node-b rev-node-c|rev-node-d"
+  "rev-node-b rev-node-c rev-node-d|rev-node-a"
+  "rev-node-c rev-node-d rev-node-a|rev-node-b"
+  "rev-node-d rev-node-a rev-node-b|rev-node-c"
+)
+
+if [[ "${NOFDB_REVISION_NODE_POOL_OVERRIDE:-}" == "eval-node0-node3" ]]; then
+  NOFDB_REVISION_ACTIVE_NODE_NAMES=(
+    "node0"
+    "node1"
+    "node2"
+    "node3"
+  )
+  NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS=(
+    "clnode382.clemson.cloudlab.us"
+    "clnode351.clemson.cloudlab.us"
+    "clnode317.clemson.cloudlab.us"
+    "clnode326.clemson.cloudlab.us"
+  )
+  NOFDB_REVISION_ACTIVE_NODE_PUBLIC_HOSTS=(
+    "node0.nofdb-8.nof-rep-PG0.clemson.cloudlab.us"
+    "node1.nofdb-8.nof-rep-PG0.clemson.cloudlab.us"
+    "node2.nofdb-8.nof-rep-PG0.clemson.cloudlab.us"
+    "node3.nofdb-8.nof-rep-PG0.clemson.cloudlab.us"
+  )
+  NOFDB_REVISION_ACTIVE_NODE_PUBLIC_IPS=(
+    "130.127.134.169"
+    "130.127.134.138"
+    "130.127.134.104"
+    "130.127.134.113"
+  )
+  NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS=(
+    "192.168.1.1"
+    "192.168.1.2"
+    "192.168.1.3"
+    "192.168.1.4"
+  )
+  NOFDB_REVISION_ALLOWED_TEST_IPS=(
+    "192.168.1.1"
+    "192.168.1.2"
+    "192.168.1.3"
+    "192.168.1.4"
+  )
+  NOFDB_REVISION_CLIENT_HOST="${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[0]}"
+  NOFDB_REVISION_CLIENT_IP="${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[0]}"
+  NOFDB_REVISION_REPLICA_HOSTS=(
+    "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[1]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[2]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[3]}"
+  )
+  NOFDB_REVISION_REPLICA_IPS=(
+    "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[1]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[2]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[3]}"
+  )
+  NOFDB_REVISION_ACTIVE_NODE_INTERNAL_NETDEVS=(
+    "ens1"
+    "ens1"
+    "ens1"
+    "ens1"
+  )
+  NOFDB_REVISION_ACTIVE_NODE_INTERNAL_RDMA_DEVS=(
+    "rocep195s0"
+    "rocep195s0"
+    "rocep195s0"
+    "mlx5_0"
+  )
+  NOFDB_REVISION_ACTIVE_NODE_INTERNAL_RDMA_BDFS=(
+    "0000:c3:00.0"
+    "0000:c3:00.0"
+    "0000:c3:00.0"
+    "0000:c3:00.0"
+  )
+  NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS=(
+    "0000:44:00.0"
+    "0000:44:00.0"
+    "0000:44:00.0"
+    "0000:44:00.0"
+  )
+  NOFDB_REVISION_CLIENT_DATA_BDF="${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[0]}"
+  NOFDB_REVISION_REPLICA_DATA_BDFS=(
+    "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[1]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[2]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[3]}"
+  )
+  NOFDB_REVISION_BDEV_GATE_NODE_HOSTS=(
+    "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[0]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[1]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[2]}"
+  )
+  NOFDB_REVISION_BDEV_GATE_NODE_IPS=(
+    "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[0]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[1]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[2]}"
+  )
+  NOFDB_REVISION_BDEV_GATE_NODE_DATA_BDFS=(
+    "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[0]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[1]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[2]}"
+  )
+  NOFDB_REVISION_BDEV_GATE_STANDBY_ALIAS="rev-node-d"
+  NOFDB_REVISION_BDEV_GATE_NVME_BASELINE_ALIAS="rev-node-d"
+  NOFDB_REVISION_BDEV_GATE_NVME_BASELINE_HOST="${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[3]}"
+  NOFDB_REVISION_BDEV_GATE_NVME_BASELINE_IP="${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[3]}"
+  NOFDB_REVISION_BDEV_GATE_NVME_BASELINE_BDF="${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[3]}"
+  NOFDB_REVISION_BDEV_GATE_NVMF_BASELINE_NODE_HOSTS=(
+    "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[0]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[1]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_LOGIN_HOSTS[2]}"
+  )
+  NOFDB_REVISION_BDEV_GATE_NVMF_BASELINE_NODE_IPS=(
+    "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[0]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[1]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[2]}"
+  )
+  NOFDB_REVISION_BDEV_GATE_NVMF_BASELINE_NODE_DATA_BDFS=(
+    "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[0]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[1]}"
+    "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[2]}"
+  )
+fi
+NOFDB_REVISION_SPDK_HUGEMEM_MB="10240"
+NOFDB_REVISION_BDEV_GATE_TARGET_CPU_MASK="0x1"
+NOFDB_REVISION_BDEV_GATE_FIO_CPU_SET="auto-exclude-target-core"
+NOFDB_REVISION_BDEV_GATE_FIO_CPU="DEPRECATED_USE_NOFDB_REVISION_BDEV_GATE_FIO_CPU_SET"
+NOFDB_REVISION_BDEV_GATE_TARGET_MEM_MB="2048"
+NOFDB_REVISION_BDEV_GATE_FIO_SPDK_MEM_MB="2048"
+NOFDB_REVISION_SPDK_MALLOC_SMOKE_MEM_MB="512"
+NOFDB_REVISION_SPDK_MALLOC_SMOKE_NO_PCI="1"
+NOFDB_REVISION_SPDK_MALLOC_SMOKE_NO_HUGE="1"
+NOFDB_REVISION_SPDK_MALLOC_SMOKE_IOVA_MODE="va"
+
+nofdb_revision_is_allowed_test_ip() {
+  local ip="$1"
+  local allowed_ip
+  for allowed_ip in "${NOFDB_REVISION_ALLOWED_TEST_IPS[@]}"; do
+    if [[ "$ip" == "$allowed_ip" ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+nofdb_revision_require_allowed_test_ip() {
+  local label="$1"
+  local ip="$2"
+  if ! nofdb_revision_is_allowed_test_ip "$ip"; then
+    echo "ERROR: ${label} uses non-revision data-plane IP: ${ip}" >&2
+    exit 1
+  fi
+}
+
+nofdb_revision_require_all_configured_test_ips() {
+  local ip
+  nofdb_revision_require_allowed_test_ip "client" "$NOFDB_REVISION_CLIENT_IP"
+  for ip in "${NOFDB_REVISION_REPLICA_IPS[@]}"; do
+    nofdb_revision_require_allowed_test_ip "replica" "$ip"
+  done
+}
+
+nofdb_revision_data_bdf_for_alias() {
+  local alias="$1"
+  local idx
+  for idx in "${!NOFDB_REVISION_ACTIVE_NODE_ALIASES[@]}"; do
+    if [[ "${NOFDB_REVISION_ACTIVE_NODE_ALIASES[$idx]}" == "$alias" ]]; then
+      printf '%s\n' "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[$idx]}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+nofdb_revision_data_bdf_for_ip() {
+  local ip="$1"
+  local idx
+  for idx in "${!NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[@]}"; do
+    if [[ "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[$idx]}" == "$ip" ]]; then
+      printf '%s\n' "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[$idx]}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+nofdb_revision_internal_ip_for_alias() {
+  local alias="$1"
+  local idx
+  for idx in "${!NOFDB_REVISION_ACTIVE_NODE_ALIASES[@]}"; do
+    if [[ "${NOFDB_REVISION_ACTIVE_NODE_ALIASES[$idx]}" == "$alias" ]]; then
+      printf '%s\n' "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_IPS[$idx]}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+nofdb_revision_internal_netdev_for_alias() {
+  local alias="$1"
+  local idx
+  for idx in "${!NOFDB_REVISION_ACTIVE_NODE_ALIASES[@]}"; do
+    if [[ "${NOFDB_REVISION_ACTIVE_NODE_ALIASES[$idx]}" == "$alias" ]]; then
+      printf '%s\n' "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_NETDEVS[$idx]}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+nofdb_revision_internal_rdma_dev_for_alias() {
+  local alias="$1"
+  local idx
+  for idx in "${!NOFDB_REVISION_ACTIVE_NODE_ALIASES[@]}"; do
+    if [[ "${NOFDB_REVISION_ACTIVE_NODE_ALIASES[$idx]}" == "$alias" ]]; then
+      printf '%s\n' "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_RDMA_DEVS[$idx]}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+nofdb_revision_internal_rdma_bdf_for_alias() {
+  local alias="$1"
+  local idx
+  for idx in "${!NOFDB_REVISION_ACTIVE_NODE_ALIASES[@]}"; do
+    if [[ "${NOFDB_REVISION_ACTIVE_NODE_ALIASES[$idx]}" == "$alias" ]]; then
+      printf '%s\n' "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_RDMA_BDFS[$idx]}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+nofdb_revision_require_node_data_bdf() {
+  local label="$1"
+  local alias="$2"
+  local bdf="$3"
+  local expected
+  if ! expected="$(nofdb_revision_data_bdf_for_alias "$alias")"; then
+    echo "ERROR: ${label} uses unknown revision node alias: ${alias}" >&2
+    exit 1
+  fi
+  if [[ "$bdf" != "$expected" ]]; then
+    echo "ERROR: ${label} uses wrong data-disk BDF for ${alias}: ${bdf}; expected ${expected}" >&2
+    exit 1
+  fi
+}
+
+nofdb_revision_require_all_configured_data_bdfs() {
+  local idx
+  if [[ "${#NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[@]}" -ne "${#NOFDB_REVISION_ACTIVE_NODE_ALIASES[@]}" ]]; then
+    echo "ERROR: active node data BDF list length does not match active node list" >&2
+    exit 1
+  fi
+  for idx in "${!NOFDB_REVISION_ACTIVE_NODE_ALIASES[@]}"; do
+    if [[ -z "${NOFDB_REVISION_ACTIVE_NODE_DATA_BDFS[$idx]}" ]]; then
+      echo "ERROR: missing data-disk BDF for ${NOFDB_REVISION_ACTIVE_NODE_ALIASES[$idx]}" >&2
+      exit 1
+    fi
+  done
+}
+
+nofdb_revision_require_all_configured_internal_rdma_devs() {
+  local idx
+  if [[ "${#NOFDB_REVISION_ACTIVE_NODE_INTERNAL_NETDEVS[@]}" -ne "${#NOFDB_REVISION_ACTIVE_NODE_ALIASES[@]}" ]]; then
+    echo "ERROR: active node internal netdev list length does not match active node list" >&2
+    exit 1
+  fi
+  if [[ "${#NOFDB_REVISION_ACTIVE_NODE_INTERNAL_RDMA_DEVS[@]}" -ne "${#NOFDB_REVISION_ACTIVE_NODE_ALIASES[@]}" ]]; then
+    echo "ERROR: active node internal RDMA device list length does not match active node list" >&2
+    exit 1
+  fi
+  if [[ "${#NOFDB_REVISION_ACTIVE_NODE_INTERNAL_RDMA_BDFS[@]}" -ne "${#NOFDB_REVISION_ACTIVE_NODE_ALIASES[@]}" ]]; then
+    echo "ERROR: active node internal RDMA BDF list length does not match active node list" >&2
+    exit 1
+  fi
+  for idx in "${!NOFDB_REVISION_ACTIVE_NODE_ALIASES[@]}"; do
+    if [[ -z "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_NETDEVS[$idx]}" ]]; then
+      echo "ERROR: missing internal netdev for ${NOFDB_REVISION_ACTIVE_NODE_ALIASES[$idx]}" >&2
+      exit 1
+    fi
+    if [[ -z "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_RDMA_DEVS[$idx]}" ]]; then
+      echo "ERROR: missing internal RDMA device for ${NOFDB_REVISION_ACTIVE_NODE_ALIASES[$idx]}" >&2
+      exit 1
+    fi
+    if [[ -z "${NOFDB_REVISION_ACTIVE_NODE_INTERNAL_RDMA_BDFS[$idx]}" ]]; then
+      echo "ERROR: missing internal RDMA BDF for ${NOFDB_REVISION_ACTIVE_NODE_ALIASES[$idx]}" >&2
+      exit 1
+    fi
+  done
+}
+
+nofdb_revision_require_nvmf_rdma_transport() {
+  if [[ "${NOFDB_REVISION_NVMF_TRANSPORT}" != "RDMA" ]]; then
+    echo "ERROR: revision NVMe-oF transport must be RDMA, got ${NOFDB_REVISION_NVMF_TRANSPORT}" >&2
+    exit 1
+  fi
+}
+
+nofdb_revision_require_target_bdf() {
+  local label="$1"
+  echo "ERROR: ${label} uses deprecated global target BDF check; use nofdb_revision_require_node_data_bdf with the per-node data-disk map" >&2
+  exit 1
+}

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+# Eval11 targeted NoFDB full-scale recovery retest.
+#
+# This config reruns only NoFDB for all recovery data scales.  The merge step
+# later combines these NoFDB results with the already valid ext4/SPDK and
+# BlobFS data.
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# shellcheck source=config.example
+source "$SCRIPT_DIR/config.example"
+
+NOFDB_EVAL_STAGES=(
+  "stages/preflight.sh"
+  "stages/build_binaries.sh"
+  "stages/run_recovery.sh"
+)
+
+NOFDB_EVAL11_RECORD_COUNTS=(
+  10000000
+  20000000
+  40000000
+  80000000
+  160000000
+  320000000
+)
+
+NOFDB_EVAL11_SKIP_ROCKSDB_EXT4=1
+NOFDB_EVAL11_SKIP_ROCKSDB_BLOBFS=1
+NOFDB_EVAL11_SKIP_NOFDB=0

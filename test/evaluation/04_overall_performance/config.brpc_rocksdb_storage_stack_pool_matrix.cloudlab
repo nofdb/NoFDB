@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+# Experiment 04 current storage-replicated bRPC+RocksDB RDMA-pool matrix.
+# This covers BlobFS+rep-bdev RDMA and ext4+rep-bdev RDMA on node4-node7.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.brpc_rocksdb_storage_stack_pool.cloudlab"
+
+NOFDB_EVAL_BRPC_ROCKSDB_CLIENT_THREAD_SWEEP=(1 2 4 8 16)
+NOFDB_EVAL_BRPC_ROCKSDB_REPLICATION_FACTORS=(2 3)
+NOFDB_EVAL_BRPC_ROCKSDB_RECORD_COUNT=1000000
+NOFDB_EVAL_BRPC_ROCKSDB_OPERATION_COUNT=1000000
+NOFDB_EVAL_BRPC_ROCKSDB_FORCE_SOURCE_SYNC=0
+
+NOFDB_EVAL_RUN_NOFDB=0

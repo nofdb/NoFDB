@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Experiment 05 RF=3 read/write formal retest for RPC-rep only.
+#
+# Use this continuation config when NoFDB RDMA, ext4 rep-bdev, and BlobFS
+# rep-bdev already have valid synchronized-timestamp rows, but the RPC-rep
+# bRPC/RocksDB row must be rerun.
+
+EVAL05_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL05_CONFIG_DIR/config.formal_1m_rf3_readwrite_rdma.cloudlab"
+
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=1
+NOFDB_EVAL_BRPC_ROCKSDB_VARIANTS=(
+  brpc_rocksdb_rdma
+)

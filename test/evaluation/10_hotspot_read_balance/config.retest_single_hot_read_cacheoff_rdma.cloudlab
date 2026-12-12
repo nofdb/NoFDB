@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+EVAL10_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL10_CONFIG_DIR/config.formal_rdma_cacheoff.cloudlab"
+
+NOFDB_EVAL_STAGES=(
+  "stages/run_nofdb_hotspot.sh"
+)
+
+NOFDB_EVAL_NOFDB_FULL_RPC_CONFIG="$EVAL10_CONFIG_DIR/config.retest_single_hot_read_cacheoff_rdma.cloudlab"
+NOFDB_EVAL_EVAL10_POINT_PLAN="${NOFDB_EVAL_EVAL10_POINT_PLAN:-read_singlehot_cacheoff_t01|single_hot_read|1,read_singlehot_cacheoff_t02|single_hot_read|2,read_singlehot_cacheoff_t04|single_hot_read|4,read_singlehot_cacheoff_t08|single_hot_read|8,read_singlehot_cacheoff_t16|single_hot_read|16}"
+NOFDB_FULL_RPC_FORCE_SOURCE_SYNC=1

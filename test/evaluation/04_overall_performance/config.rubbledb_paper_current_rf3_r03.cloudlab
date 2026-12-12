@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# Restart config for RF=3 after r02 validated remote source sync and setup.
+# Keep setup enabled so the DB state is rebuilt, but skip re-sending the same
+# RubbleDB source tree.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.rubbledb_paper_current_rf3.cloudlab"
+
+NOFDB_EVAL_RUBBLEDB_SKIP_SOURCE_SYNC=1

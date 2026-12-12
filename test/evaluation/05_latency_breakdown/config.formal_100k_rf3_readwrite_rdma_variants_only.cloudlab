@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+# Experiment 05 RF=3 read/write supplement for the RDMA bRPC/RocksDB variants.
+#
+# Use this after a NoFDB RDMA-only retry has already completed successfully.
+# It keeps the same accepted RF=3 read/write matrix but skips the NoFDB stage
+# so the bRPC/RocksDB variants can be resumed without re-running NoFDB.
+
+EVAL05_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL05_CONFIG_DIR/config.formal_100k_rf3_readwrite_rdma.cloudlab"
+
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=1

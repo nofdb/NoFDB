@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.smoke_10k_brpc_storage.cloudlab"
+
+NOFDB_EVAL_BRPC_ROCKSDB_VARIANTS=(
+  brpc_rocksdb_ext4_rep_bdev_rdma
+)

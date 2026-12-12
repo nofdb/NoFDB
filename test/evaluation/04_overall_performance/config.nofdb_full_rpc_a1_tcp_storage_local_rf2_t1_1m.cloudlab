@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# Experiment 04 NoFDB TCP diagnostic: keep the front-end native TCP RPC path
+# unchanged, but disable all remote NVMe-oF storage replicas by routing every
+# NoF mapping to the server-local PCIe device. This is an ablation for
+# nofdb_tcp_foreground_latency and must not be promoted to paper_current.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.nofdb_full_rpc_a1_tcp_rf2_t1_1m.cloudlab"
+
+NOFDB_EVAL_NOFDB_FULL_RPC_CONFIG="$CONFIG_DIR/config.nofdb_full_rpc_a1_tcp_storage_local_rf2_t1_1m.cloudlab"
+
+NOFDB_FULL_RPC_STORAGE_LOCAL_ONLY=1
+NOFDB_FULL_RPC_BACKGROUND_REPLICA_MODE=replicated
+NOFDB_FULL_RPC_TCP_QOS_MODE=off
+NOFDB_FULL_RPC_TCP_QOS_CAPTURE=0
+NOFDB_FULL_RPC_TCP_QOS_CLEANUP=1

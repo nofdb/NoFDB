@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+# Experiment 05 RF=3 read/write formal TCP DEPART-only retest.
+#
+# This continuation is for the 20260706 late-window retest after Cassandra was
+# validated with the page-cache drop/fadvise configuration.  It reruns only
+# DEPART, but keeps the formal 1M load+run scale, final-10K tracing window, and
+# synchronized req/resp tracing contract from the base TCP config.
+
+EVAL05_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL05_CONFIG_DIR/config.formal_1m_rf3_readwrite_tcp.cloudlab"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=0
+NOFDB_EVAL_RUN_DEPART_BASELINE=1
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=0
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=0
+
+NOFDB_EVAL_STAGES=(
+  "stages/run_depart.sh"
+)

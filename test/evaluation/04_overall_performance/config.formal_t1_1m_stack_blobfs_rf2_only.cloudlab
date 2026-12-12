@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# Formal one-thread Experiment 04 RDMA-pool canary for BlobFS+rep-bdev at
+# RF=2 only. Use this before the full storage-replicated sweep when changing
+# BlobFS/SPDK shutdown behavior.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.formal_t1_1m_stack_blobfs_only.cloudlab"
+
+NOFDB_EVAL_BRPC_ROCKSDB_REPLICATION_FACTORS=(2)

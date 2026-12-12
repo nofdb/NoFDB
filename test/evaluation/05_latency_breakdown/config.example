@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Example-only config for experiment 05. Use one of the CloudLab configs for
+# real runs.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.baseline_4node.cloudlab"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=1
+NOFDB_EVAL_RUN_DEPART_BASELINE=0
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=0
+
+NOFDB_EVAL_BASELINE_REPLICATION_FACTORS=(3)
+NOFDB_EVAL_BASELINE_CLIENT_THREAD_SWEEP=(1)
+NOFDB_EVAL_BASELINE_PHASES=(load)
+NOFDB_EVAL_CASSANDRA_FAMILY_LATENCY_BREAKDOWN=1

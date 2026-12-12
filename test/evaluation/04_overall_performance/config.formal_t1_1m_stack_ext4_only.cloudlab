@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+# Formal one-thread Experiment 04 RDMA-pool retry for the ext4+rep-bdev
+# bRPC/RocksDB storage baseline only.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.formal_t1_1m_stack_raw.cloudlab"
+
+NOFDB_EVAL_BRPC_ROCKSDB_VARIANTS=(
+  brpc_rocksdb_ext4_rep_bdev_rdma
+)

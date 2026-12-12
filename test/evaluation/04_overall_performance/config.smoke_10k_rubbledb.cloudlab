@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# Experiment 04 smoke: RubbleDB only on node0-node3.
+# Scope: RF=3, one YCSB client thread, 10K load + 10K read-run.
+#
+# This is the recovery slice for the full baseline smoke. It intentionally keeps
+# the exact RubbleDB parameters from config.smoke_10k_baselines.cloudlab while
+# skipping Cassandra and DEPART.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.smoke_10k_baselines.cloudlab"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=0
+NOFDB_EVAL_RUN_DEPART_BASELINE=0
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=1
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=0

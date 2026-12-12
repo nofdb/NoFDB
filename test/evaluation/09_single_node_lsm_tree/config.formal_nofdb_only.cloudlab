@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+# Evaluation 09 formal continuation config for retesting only NoFDB.
+# It keeps the Eval09 formal matrix unchanged, but pins the run to the
+# nofdb_local_owner lane on node3 so that other local LSM-tree methods remain
+# untouched.
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=config.example
+source "$SCRIPT_DIR/config.example"
+
+NOFDB_EVAL09_MODE=formal
+NOFDB_EVAL09_METHODS=(nofdb_local_owner)
+NOFDB_EVAL09_NODE_INDICES=(3)
+
+NOFDB_EVAL_PREWRITE_TARGETS=(
+  "node3|${NOFDB_EVAL_NODES[3]}|${NOFDB_EVAL_NODE_DATA_DEVICES[3]}"
+)

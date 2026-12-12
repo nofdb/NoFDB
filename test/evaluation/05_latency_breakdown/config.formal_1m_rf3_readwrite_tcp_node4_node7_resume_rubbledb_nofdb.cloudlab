@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Resume-only Eval05 TCP fallback on node4-node7.
+#
+# Cassandra and DEPART completed successfully in
+# 20260705_eval05_formal1m_late_tcp_fallback_r05.  This config keeps the same
+# formal 1M late-window topology but reruns only the methods that were not
+# completed after the RubbleDB build tmpdir failure: RubbleDB and NoFDB TCP.
+
+EVAL05_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL05_CONFIG_DIR/config.formal_1m_rf3_readwrite_tcp_node4_node7.cloudlab"
+
+NOFDB_EVAL_STAGES=(
+  "stages/run_rubbledb.sh"
+  "stages/run_nofdb.sh"
+)

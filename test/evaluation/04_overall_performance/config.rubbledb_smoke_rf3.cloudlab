@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+# RubbleDB RF=3 smoke config for experiment 04.
+# This keeps the reduced smoke SST layout and uses the paper consistency policy.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.rubbledb_smoke.cloudlab"
+
+NOFDB_EVAL_BASELINE_REPLICATION_FACTORS=(3)
+NOFDB_EVAL_RUBBLEDB_REPLICATION_FACTORS=(3)
+NOFDB_EVAL_RUBBLEDB_SHARD_NUM_MAP=("3|3")
+NOFDB_EVAL_RUBBLEDB_RECOVERY_ENABLED=false

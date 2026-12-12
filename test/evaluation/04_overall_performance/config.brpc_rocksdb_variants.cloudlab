@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+# Experiment 04 bRPC/RocksDB storage-replicated baseline config.
+#
+# Runnable variants:
+#   - brpc_rocksdb_blobfs_rep_bdev_rdma
+#   - brpc_rocksdb_ext4_rep_bdev_rdma
+#
+# The RPC-replication variant `brpc_rocksdb_rdma` has its own RDMA-pool config:
+# config.brpc_rocksdb_rpc_rep_rdma_pool.cloudlab. This file is reserved for the
+# storage-replicated variants.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.brpc_rocksdb_storage_stack_pool.cloudlab"

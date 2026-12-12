@@ -1,0 +1,27 @@
+# Experiment 07 shared knobs.
+
+NOFDB_EVAL_RUN_TWITTER=1
+
+NOFDB_EVAL_TWITTER_FORMAL_TRACES=(
+  cluster12.sort.sample100
+  cluster15.sort.sample100
+  cluster19.sort.sample100
+  cluster27.sort.sample100
+  cluster31.sort.sample100
+)
+
+NOFDB_EVAL_TWITTER_SMOKE_TRACES=(
+  cluster12.sort.sample100
+)
+
+# Smoke defaults to RF=3 only. Formal configs must opt in explicitly if they
+# need a broader RF matrix.
+NOFDB_EVAL_REPLICATION_FACTORS=(3)
+NOFDB_EVAL_CLIENT_THREAD_SWEEP=(16)
+
+# Smoke should use a small prefix limit. Formal runs should use the selected
+# common cap below.
+NOFDB_EVAL_TWITTER_SMOKE_OPERATION_LIMIT=10000
+NOFDB_EVAL_TWITTER_FORMAL_OPERATION_LIMIT=1000000
+NOFDB_EVAL_TWITTER_SHARED_INPUT_ROOT="${NOFDB_EVAL_TWITTER_SHARED_INPUT_ROOT:-/proj/nof-rep-PG0/nofdb_eval_inputs}"
+NOFDB_EVAL_TWITTER_TRACE_ROOT="${NOFDB_EVAL_TWITTER_TRACE_ROOT:-${NOFDB_EVAL_TWITTER_SHARED_INPUT_ROOT%/}/twitter_traces/sample100}"

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# RubbleDB paper-current continuation for the repaired RF=2/thread=8 point.
+# This keeps the formal load+run phases and paper-current consistency/durability
+# settings, but narrows the matrix to exactly one point.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.rubbledb_paper_current.cloudlab"
+
+NOFDB_EVAL_RUBBLEDB_REPLICATION_FACTORS=(2)
+NOFDB_EVAL_RUBBLEDB_CLIENT_THREAD_SWEEP=(8)
+NOFDB_EVAL_RUBBLEDB_PHASES=(load run)
+
+# The repair has not necessarily been promoted to the remote checkout yet.
+# Sync the local RubbleDB submodule so this formal point uses the same code that
+# passed the RF=2/thread=8 load-only gate.
+NOFDB_EVAL_RUBBLEDB_SKIP_SOURCE_SYNC=1

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+# Cassandra/DEPART slice of the current Experiment 04 baseline matrix.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.baselines_fixed1m_power2.cloudlab"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=1
+NOFDB_EVAL_RUN_DEPART_BASELINE=1
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=0
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=0

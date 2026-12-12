@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Raw/SPDK portion of the Experiment 04 RDMA-pool one-thread formal run.
+# This RDMA-pool slice contains only the storage-replicated bRPC/RocksDB
+# baselines. The plain bRPC/RocksDB RPC-replication baseline has a separate
+# RDMA-pool entry because it uses bRPC over RDMA but not replicated-bdev.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.formal_t1_1m_stack.cloudlab"
+
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=1
+NOFDB_EVAL_BRPC_ROCKSDB_VARIANTS=(
+  brpc_rocksdb_blobfs_rep_bdev_rdma
+  brpc_rocksdb_ext4_rep_bdev_rdma
+)

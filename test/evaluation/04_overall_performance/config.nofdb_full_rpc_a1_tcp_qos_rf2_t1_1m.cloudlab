@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+# Experiment 04 NoFDB A1 + TCP QoS reproduction on the TCP pool.
+# This config explicitly enables the software prio/flower QoS path. The
+# default runner behavior remains QoS-off for all other experiments.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.nofdb_full_rpc_a1_tcp_rf2_t1_1m.cloudlab"
+
+NOFDB_EVAL_NOFDB_FULL_RPC_CONFIG="$CONFIG_DIR/config.nofdb_full_rpc_a1_tcp_qos_rf2_t1_1m.cloudlab"
+
+NOFDB_FULL_RPC_TCP_QOS_MODE=prio
+NOFDB_FULL_RPC_TCP_QOS_CAPTURE=1
+NOFDB_FULL_RPC_TCP_QOS_CLEANUP=1

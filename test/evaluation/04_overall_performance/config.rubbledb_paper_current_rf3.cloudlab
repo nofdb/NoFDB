@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+# Continuation config for the RubbleDB paper-current RF=3 matrix.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.rubbledb_paper_current.cloudlab"
+
+NOFDB_EVAL_RUBBLEDB_REPLICATION_FACTORS=(3)
+NOFDB_EVAL_RUBBLEDB_CLIENT_THREAD_SWEEP=(1 2 4 8 16)
+
+# Use the same local repaired RubbleDB source validated by the RF=2/thread=8
+# gate until the remote checkout is updated.
+NOFDB_EVAL_RUBBLEDB_SKIP_SOURCE_SYNC=1

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# Compatibility entry for the bRPC+RocksDB RPC-replication baseline.
+#
+# Historical versions of Experiment 04 placed this method on the baseline pool.
+# The current policy is transport-oriented: because this method uses bRPC over
+# RDMA, it runs on the RDMA pool via config.brpc_rocksdb_rpc_rep_rdma_pool.cloudlab.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.brpc_rocksdb_rpc_rep_rdma_pool.cloudlab"

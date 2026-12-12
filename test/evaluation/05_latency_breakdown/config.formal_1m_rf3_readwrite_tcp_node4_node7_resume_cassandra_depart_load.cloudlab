@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+# Resume-only Eval05 TCP fallback on node4-node7 for Cassandra/DEPART load.
+#
+# The earlier r05 fallback intentionally enabled Cassandra-family client trace
+# only for the run phase, which kept random-read traces clean but left load
+# breakdown files empty.  This config reruns only the load phase for
+# Cassandra/DEPART with client tracing enabled for load, so the RF=3 random-write
+# breakdown can be aggregated without rerunning completed systems.
+
+EVAL05_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL05_CONFIG_DIR/config.formal_1m_rf3_readwrite_tcp_node4_node7.cloudlab"
+
+NOFDB_EVAL_STAGES=(
+  "stages/run_cassandra.sh"
+  "stages/run_depart.sh"
+)
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=1
+NOFDB_EVAL_RUN_DEPART_BASELINE=1
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=0
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=0
+
+NOFDB_EVAL_BASELINE_PHASES=(load)
+NOFDB_EVAL_CASSANDRA_FAMILY_CLIENT_TRACE_PHASES=load
+NOFDB_EVAL_BASELINE_RESUME_COMPLETED=0

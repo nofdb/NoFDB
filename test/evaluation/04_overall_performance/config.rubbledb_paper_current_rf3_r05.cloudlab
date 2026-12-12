@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# RF=3 rerun for complete monitor-based CPU collection. This keeps the same
+# formal RubbleDB matrix as r04 but collects lightweight per-round monitor logs
+# while still skipping heavy server logs.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.rubbledb_paper_current_rf3_r04.cloudlab"
+
+NOFDB_EVAL_RUBBLEDB_COLLECT_SERVER_MONITORS=1

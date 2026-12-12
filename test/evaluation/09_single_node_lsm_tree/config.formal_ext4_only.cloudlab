@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# Evaluation 09 formal retest for RocksDB on ext4 over a local SPDK bdev.
+# Keep every size/thread point on node1 so results share one host and SSD.
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=config.example
+source "$SCRIPT_DIR/config.example"
+
+NOFDB_EVAL09_MODE=formal
+NOFDB_EVAL09_METHODS=(rocksdb_ext4_spdk)
+NOFDB_EVAL09_NODE_INDICES=(1)
+NOFDB_EVAL09_THREAD_SWEEP=(1 2 4 8)
+
+NOFDB_EVAL_PREWRITE_TARGETS=(
+  "node1|${NOFDB_EVAL_NODES[1]}|${NOFDB_EVAL_NODE_DATA_DEVICES[1]}"
+)

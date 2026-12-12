@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+# Experiment 01 formal 1M late-window retest on the TCP pool.
+#
+# Pool:
+# - node0: client
+# - node1-node3: Cassandra RF=3 servers
+#
+# This half-run only collects Cassandra.  The bRPC+RocksDB RPC-replication
+# half runs on the RDMA pool via config.formal_1m_late_rdma_pool.cloudlab.
+
+EVAL01_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL01_CONFIG_DIR/config.example"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=1
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_BASELINE=0
+
+NOFDB_EVAL_BASELINE_RECORD_COUNT_PER_THREAD=1000000
+NOFDB_EVAL_BASELINE_OPERATION_COUNT_PER_THREAD=1000000
+NOFDB_EVAL_CASSANDRA_FAMILY_BREAKDOWN_SAMPLE_START_OP=tail
+NOFDB_EVAL_CASSANDRA_FAMILY_BREAKDOWN_SAMPLE_LIMIT=10000
+NOFDB_EVAL_BASELINE_COLLECT_MODE=skip
+NOFDB_EVAL_REMOTE_TMPDIR="${NOFDB_EVAL_PREWRITE_MOUNT_ROOT%/}/tmp"
+NOFDB_EVAL_PREFER_INTERNAL_SSH=1

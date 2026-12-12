@@ -1,0 +1,22 @@
+# Experiment 06 shared knobs.
+
+NOFDB_EVAL_RUN_YCSB=1
+NOFDB_EVAL_RUN_TWITTER=0
+
+NOFDB_EVAL_YCSB_LOAD_WORKLOAD=load
+NOFDB_EVAL_YCSB_RUN_WORKLOADS=(workloada workloadb workloadc workloadd workloadf)
+NOFDB_EVAL_TWITTER_TRACES=(
+  cluster12.sort.sample100
+  cluster15.sort.sample100
+  cluster19.sort.sample100
+  cluster27.sort.sample100
+  cluster31.sort.sample100
+)
+
+NOFDB_EVAL_REPLICATION_FACTORS=(2 3)
+NOFDB_EVAL_CLIENT_THREAD_SWEEP=(16)
+NOFDB_EVAL_KV_SIZE=1024
+
+# Current formal-candidate scale. Smoke uses the dedicated 10K smoke configs.
+NOFDB_EVAL_RECORD_COUNT=10000000
+NOFDB_EVAL_OPERATION_COUNT=10000000

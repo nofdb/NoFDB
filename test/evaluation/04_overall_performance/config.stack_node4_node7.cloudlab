@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+# Experiment 04 RDMA-pool CloudLab config.
+#
+# This pool is reserved for RDMA transport methods:
+#   - NoFDB RDMA
+#   - bRPC+RocksDB RPC-replication RDMA
+#   - bRPC+RocksDB+BlobFS+rep-bdev RDMA
+#   - bRPC+RocksDB+ext4+rep-bdev RDMA
+#
+# NoFDB TCP belongs to the TCP pool on node0-node3 after its quarantine closes.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/../../../setup/evaluation/config.cloudlab"
+
+NOFDB_EVAL_04_STACK_NODE_INDICES=("${NOFDB_EVAL_STACK_NODE_INDICES[@]}")
+
+NOFDB_EVAL_CLIENT="$NOFDB_EVAL_STACK_CLIENT"
+NOFDB_EVAL_CLIENT_IP="$NOFDB_EVAL_STACK_CLIENT_IP"
+NOFDB_EVAL_SERVERS=("${NOFDB_EVAL_STACK_SERVERS[@]}")
+NOFDB_EVAL_SERVER_IPS=("${NOFDB_EVAL_STACK_SERVER_IPS[@]}")
+
+NOFDB_EVAL_04_STACK_NODES=(
+  "$NOFDB_EVAL_CLIENT"
+  "${NOFDB_EVAL_SERVERS[@]}"
+)
+NOFDB_EVAL_04_STACK_NODE_INTERNAL_IPS=(
+  "$NOFDB_EVAL_CLIENT_IP"
+  "${NOFDB_EVAL_SERVER_IPS[@]}"
+)
+
+# Hard gate for destructive storage operations on this pool. It automatically
+# clears only after the root config marks node4-node7 storage as verified.
+if [[ "${NOFDB_EVAL_STACK_NODE_STORAGE_VERIFIED:-0}" == "1" ]]; then
+  NOFDB_EVAL_STACK_REQUIRES_STORAGE_INVENTORY=0
+  NOFDB_EVAL_PREWRITE_TARGETS=(
+    "node4|${NOFDB_EVAL_NODES[4]}|${NOFDB_EVAL_NODE_DATA_DEVICES[4]}"
+    "node5|${NOFDB_EVAL_NODES[5]}|${NOFDB_EVAL_NODE_DATA_DEVICES[5]}"
+    "node6|${NOFDB_EVAL_NODES[6]}|${NOFDB_EVAL_NODE_DATA_DEVICES[6]}"
+    "node7|${NOFDB_EVAL_NODES[7]}|${NOFDB_EVAL_NODE_DATA_DEVICES[7]}"
+  )
+else
+  NOFDB_EVAL_STACK_REQUIRES_STORAGE_INVENTORY=1
+  NOFDB_EVAL_PREWRITE_TARGETS=()
+fi

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+# Experiment 04 retry config for the RF=3/thread=1/1M formal-candidate run.
+# Use this after Cassandra/DEPART have already completed and only RubbleDB needs
+# to be rerun for the same run id.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.rf3_t1_1m_five_methods.cloudlab"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=0
+NOFDB_EVAL_RUN_DEPART_BASELINE=0
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=1
+NOFDB_EVAL_RUN_NOFDB=0

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+# Compatibility entry for the plain bRPC+RocksDB RPC-replication baseline.
+# Despite the historical filename, this method now runs on the RDMA pool
+# because the test uses bRPC over RDMA.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.brpc_rocksdb_rpc_rep_rdma_pool.cloudlab"
+
+NOFDB_EVAL_BRPC_ROCKSDB_REPLICATION_FACTORS=(2 3)
+NOFDB_EVAL_BRPC_ROCKSDB_CLIENT_THREAD_SWEEP=(1)
+NOFDB_EVAL_BRPC_ROCKSDB_RECORD_COUNT=1000000
+NOFDB_EVAL_BRPC_ROCKSDB_OPERATION_COUNT=1000000
+unset NOFDB_EVAL_BRPC_ROCKSDB_RECORDS_PER_THREAD
+unset NOFDB_EVAL_BRPC_ROCKSDB_OPERATIONS_PER_THREAD
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=1
+
+# Formal runs must tolerate transient CloudLab management SSH/SCP stalls during
+# result collection; these knobs affect the harness control plane only.
+NOFDB_EVAL_SSH_CONNECT_TIMEOUT_SECONDS=12
+NOFDB_EVAL_SSH_RETRY_ATTEMPTS=8
+NOFDB_EVAL_SSH_RETRY_DELAY_SECONDS=10
+NOFDB_EVAL_SCP_RETRY_ATTEMPTS=8
+NOFDB_EVAL_SCP_RETRY_DELAY_SECONDS=10
+NOFDB_EVAL_COLLECT_RETRY_ATTEMPTS=8
+NOFDB_EVAL_COLLECT_RETRY_DELAY_SECONDS=10

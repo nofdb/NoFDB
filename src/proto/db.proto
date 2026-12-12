@@ -1,0 +1,126 @@
+syntax = "proto2";
+option cc_generic_services = true;
+
+package nofdb;
+
+enum OpType {
+    GET = 0;
+    PUT = 1;
+    DELETE = 2;
+    UPDATE = 3;
+}
+
+message DBRequest {
+    required string key = 1;
+    optional bytes value = 2;
+    required OpType type = 3;
+    optional string edits = 5;
+    optional int64 time = 6;
+    optional int32 id = 7;
+    optional int32 send_to_node_id = 8;             // 判断是否为主副本
+    optional uint64 nofdb_trace_id = 9;             // client-selected latency trace id
+}
+
+message DBReply {
+    required bool ok = 1;
+    optional string key = 2;
+    optional bytes value = 3;
+    optional string status = 4;
+    optional int64 id = 5;
+    optional int64 keynum = 6;
+    optional uint64 rpc_receive_time = 8;           // unit: ns
+    optional uint64 rpc_reply_time = 9;             // unit: ns
+    optional uint64 rpc_remote_process_time = 10;   // unit: ns
+}
+
+service DBService {
+  rpc SendRequest(DBRequest) returns (DBReply) {}
+}
+
+
+/** For Maintainer */
+
+enum MaintainOpType {
+    CHECK = 0; // only check if is alive
+    PULL = 1;  // monitor gets resource map from server
+    PUSH = 2;  // monitor updates map to server/client?
+    PAUSE = 3; // for statistics
+    STOP = 4;
+    RECOVER_FULL_OWNER = 5; // Eval11-only full-owner recovery command
+    PREPARE_FULL_OWNER = 6; // Eval11-only warm standby preparation command
+}
+
+/** 序列化配置表 */
+
+message DBReplication {
+    optional uint32 node_id = 1;
+    optional string node_ip = 2;
+    optional uint64 start_lba = 3;
+    optional uint64 lba_len = 4;
+}
+
+message DBKVS {
+    optional uint32 kvs_id = 1;
+    optional uint32 belong_to_node_id = 2;
+    optional uint32 required_cpu_core_num = 3;
+    optional string using_cpu_cores = 4;
+    optional string using_ports = 5;
+    repeated DBReplication replications = 6;
+}
+
+message DBNode {
+    optional uint32 node_id = 1;
+    optional string node_ip = 2;
+    optional uint32 maintainer_port = 3;
+    repeated DBKVS kvses = 4;
+    optional string remaining_cpu_cores = 5;
+    optional string remaining_ports = 6;
+}
+
+/** 直接对 DBNode 信息进行序列化/反序列化 */
+
+message DBMaintainRequest {
+    optional MaintainOpType type = 1;
+    optional bytes data = 2;
+}
+
+message DBMaintainReply {
+    optional bool ok = 1;
+    optional bytes data = 2;
+}
+
+message DBFullOwnerEndpoint {
+    optional uint32 route_owner_id = 1;
+    optional string host = 2;
+    optional uint32 port = 3;
+}
+
+message DBFullOwnerRecoveryCommand {
+    optional uint32 failed_node_id = 1;
+    optional uint32 failed_global_owner_base = 2;
+    // Total global owner count before failure. Kept for route-space stability.
+    optional uint32 failed_global_owner_count = 3;
+    optional uint32 owner_thread_num = 4;
+    optional string replacement_node_ip = 5;
+    optional string replacement_ports = 6;
+    optional string replacement_core_ids = 7;
+    optional string db_path = 8;
+    optional string nof_server_addrs = 9;
+    optional string owner_data_transport = 10;
+    optional string replication_mode = 11;
+    optional string storage_replica_mode = 12;
+    optional string runtime_options = 13;
+    optional string replacement_background_core_ids = 14;
+}
+
+message DBFullOwnerRecoveryReply {
+    optional bool ok = 1;
+    optional string status = 2;
+    repeated DBFullOwnerEndpoint endpoints = 3;
+    optional uint64 replacement_instance_id = 4;
+    optional uint64 ready_time_ns = 5;
+}
+
+service DBMaintainService {
+    rpc SendMaintainMsg(DBMaintainRequest) returns (DBMaintainReply) {}
+}

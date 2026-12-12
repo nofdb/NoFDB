@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+EVAL10_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL10_CONFIG_DIR/config.retest_single_hot_read_cacheoff_rdma.cloudlab"
+
+NOFDB_EVAL_NOFDB_FULL_RPC_CONFIG="$EVAL10_CONFIG_DIR/config.canary_single_hot_read_cacheoff_rdma.cloudlab"
+NOFDB_FULL_RPC_OPERATION_COUNT=10000
+NOFDB_FULL_RPC_CLIENT_THREADS_LIST="1"
+NOFDB_FULL_RPC_PHASE_PAUSE_SECONDS=5
+NOFDB_EVAL_EVAL10_POINT_PLAN="canary_cacheoff_read_singlehot_update_t01|single_hot_read|1"

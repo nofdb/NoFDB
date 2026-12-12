@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+
+# Evaluation 11 recovery-performance config.
+#
+# This experiment measures clean-stop recovery/open time after constructing a
+# durable DB image. Prefill/load time is not part of the reported metric.
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
+
+# shellcheck source=../../../setup/evaluation/config.cloudlab
+source "$REPO_ROOT/setup/evaluation/config.cloudlab"
+
+NOFDB_EVAL11_MODE="${NOFDB_EVAL11_MODE:-formal}"
+NOFDB_EVAL11_RECORD_COUNTS=(
+  10000000
+  20000000
+  40000000
+  80000000
+  160000000
+  320000000
+)
+NOFDB_EVAL11_KEY_SIZE_BYTES="${NOFDB_EVAL11_KEY_SIZE_BYTES:-24}"
+NOFDB_EVAL11_FIELD_COUNT="${NOFDB_EVAL11_FIELD_COUNT:-1}"
+NOFDB_EVAL11_FIELD_LENGTH="${NOFDB_EVAL11_FIELD_LENGTH:-1000}"
+NOFDB_EVAL11_THREADS="${NOFDB_EVAL11_THREADS:-16}"
+NOFDB_EVAL11_ROCKSDB_SYNC="${NOFDB_EVAL11_ROCKSDB_SYNC:-true}"
+
+# Each method is measured on a fixed evaluation node. Evaluation 11 constructs
+# a durable clean-stop DB image locally, then measures only filesystem/storage
+# open and DB open/recovery time. It deliberately avoids cross-node NVMe-oF
+# setup so recovery timing is not coupled to RDMA target lifecycle failures.
+NOFDB_EVAL11_ROCKSDB_EXT4_NODE_INDEX="${NOFDB_EVAL11_ROCKSDB_EXT4_NODE_INDEX:-0}"
+NOFDB_EVAL11_ROCKSDB_BLOBFS_NODE_INDEX="${NOFDB_EVAL11_ROCKSDB_BLOBFS_NODE_INDEX:-1}"
+NOFDB_EVAL11_NOFDB_NODE_INDEX="${NOFDB_EVAL11_NOFDB_NODE_INDEX:-2}"
+NOFDB_EVAL11_NOFDB_OWNER_COUNT="${NOFDB_EVAL11_NOFDB_OWNER_COUNT:-1}"
+NOFDB_EVAL11_NOFDB_WHOAMI="${NOFDB_EVAL11_NOFDB_WHOAMI:-0}"
+# Keep NoFDB recovery prefill on an explicit 64MiB MemTable threshold.  Do not
+# leave this as 0: different entry points interpret 0 differently, which makes
+# the owner slow-path behavior hard to audit during large-scale recovery runs.
+NOFDB_EVAL11_NOFDB_MEMTABLE_TARGET_SIZE_BYTES="${NOFDB_EVAL11_NOFDB_MEMTABLE_TARGET_SIZE_BYTES:-67108864}"
+NOFDB_EVAL11_NOFDB_ASYNC_IODEPTH="${NOFDB_EVAL11_NOFDB_ASYNC_IODEPTH:-1}"
+NOFDB_EVAL11_ROCKSDB_BLOCK_CACHE_MB="${NOFDB_EVAL11_ROCKSDB_BLOCK_CACHE_MB:-1}"
+NOFDB_EVAL11_ROCKSDB_USE_DIRECT_READS="${NOFDB_EVAL11_ROCKSDB_USE_DIRECT_READS:-true}"
+NOFDB_EVAL11_BLOBFS_CACHE_MB="${NOFDB_EVAL11_BLOBFS_CACHE_MB:-2048}"
+NOFDB_EVAL11_EXT4_NBD_DEVICE="${NOFDB_EVAL11_EXT4_NBD_DEVICE:-/dev/nbd7}"
+
+NOFDB_EVAL11_DIRECT_BUILD_DIR="${NOFDB_EVAL11_DIRECT_BUILD_DIR:-${NOFDB_EVAL_REMOTE_REPO}/build/deps/ycsb-eval11-direct}"
+NOFDB_EVAL11_LOCAL_OWNER_BUILD_DIR="${NOFDB_EVAL11_LOCAL_OWNER_BUILD_DIR:-${NOFDB_EVAL_REMOTE_REPO}/build/deps/ycsb-eval11-local-owner}"
+NOFDB_EVAL11_DIRECT_YCSB_BINARY="${NOFDB_EVAL11_DIRECT_YCSB_BINARY:-${NOFDB_EVAL11_DIRECT_BUILD_DIR}/ycsb}"
+NOFDB_EVAL11_NOFDB_LOCAL_OWNER_BINARY="${NOFDB_EVAL11_NOFDB_LOCAL_OWNER_BINARY:-${NOFDB_EVAL11_LOCAL_OWNER_BUILD_DIR}/ycsb_nofdb_local_owner}"
+NOFDB_EVAL11_REMOTE_RAW_ROOT="${NOFDB_EVAL_DATA_ROOT}/11_recovery_performance/raw"
+
+NOFDB_EVAL11_EXT4_METHOD="rocksdb_ext4"
+NOFDB_EVAL11_BLOBFS_METHOD="rocksdb_blobfs"
+NOFDB_EVAL11_NOFDB_METHOD="nofdb"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=0
+NOFDB_EVAL_RUN_DEPART_BASELINE=0
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=0

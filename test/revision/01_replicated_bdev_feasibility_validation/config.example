@@ -1,0 +1,13 @@
+# Example config for 01_replicated_bdev_feasibility_validation.
+# Copy to a private config outside git-tracked files before running.
+
+source setup/revision/config.cloudlab
+
+REVISION_EXPERIMENT_ID="01_replicated_bdev_feasibility_validation"
+REVISION_RUN_ID="YYYYMMDD_rNN_topic"
+
+CLIENT_ALIAS="${NOFDB_REVISION_CLIENT_ALIAS}"
+CLIENT_IP="${NOFDB_REVISION_CLIENT_IP}"
+REPLICA_IPS=("${NOFDB_REVISION_REPLICA_IPS[@]}")
+
+nofdb_revision_require_all_configured_test_ips

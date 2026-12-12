@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+EVAL10_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL10_CONFIG_DIR/config.formal_rdma.cloudlab"
+
+NOFDB_EVAL_NOFDB_FULL_RPC_CONFIG="$EVAL10_CONFIG_DIR/config.formal_rdma_cacheoff.cloudlab"
+NOFDB_EVAL_EVAL10_CACHE_MODE=cache_off
+NOFDB_FULL_RPC_READ_CACHE_ENABLED=0

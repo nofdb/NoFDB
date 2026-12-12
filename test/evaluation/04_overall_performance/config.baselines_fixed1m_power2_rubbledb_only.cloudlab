@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+# RubbleDB slice of the current Experiment 04 baseline matrix.
+# Run this after filesystem-backed methods on the same trial because RubbleDB
+# repartitions the TCP-pool data devices.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.baselines_fixed1m_power2.cloudlab"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=0
+NOFDB_EVAL_RUN_DEPART_BASELINE=0
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=1
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=0
+
+# RubbleDB currently carries NoFDB-specific baseline fixes in deps/rubbledb-nofdb
+# (WAL/durability wiring, no-cache policy, and harness safety fixes). The
+# observed-matrix refresh must not rely on a stale remote copy.
+NOFDB_EVAL_RUBBLEDB_SKIP_SOURCE_SYNC=1

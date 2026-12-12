@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+# Retry/continuation config for Experiment 05 NoFDB TCP only.
+
+EVAL05_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL05_CONFIG_DIR/config.formal_100k_tcp.cloudlab"
+
+NOFDB_EVAL_RUN_CASSANDRA_BASELINE=0
+NOFDB_EVAL_RUN_DEPART_BASELINE=0
+NOFDB_EVAL_RUN_RUBBLEDB_BASELINE=0
+NOFDB_EVAL_RUN_NOFDB=1
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=0

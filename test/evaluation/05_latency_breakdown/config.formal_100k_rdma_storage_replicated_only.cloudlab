@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+# Retry/continuation config for Experiment 05 storage-replicated bRPC/RocksDB
+# baselines only.  The plot treats the full server-side RocksDB path as
+# Primary KV, so no replicated-bdev per-request trace is required.
+
+EVAL05_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$EVAL05_CONFIG_DIR/config.formal_100k_rdma.cloudlab"
+
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=1
+
+NOFDB_EVAL_BRPC_ROCKSDB_VARIANTS=(
+  brpc_rocksdb_ext4_rep_bdev_rdma
+  brpc_rocksdb_blobfs_rep_bdev_rdma
+)
+NOFDB_EVAL_BRPC_ROCKSDB_REPLICATION_FACTORS=(2 3)
+NOFDB_EVAL_BRPC_ROCKSDB_CLIENT_THREAD_SWEEP=(1)
+NOFDB_EVAL_BRPC_ROCKSDB_REP_BDEV_TRACE=0
+
+# Storage-stack startup can briefly perturb the NIC control plane. Keep health
+# checks strict, but allow a small retry window before treating the point as bad.
+NOFDB_EVAL_BRPC_ROCKSDB_HEALTH_RETRY_ATTEMPTS=5
+NOFDB_EVAL_BRPC_ROCKSDB_HEALTH_RETRY_DELAY_SECONDS=12

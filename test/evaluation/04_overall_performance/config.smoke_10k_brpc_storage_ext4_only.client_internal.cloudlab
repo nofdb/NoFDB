@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.smoke_10k_brpc_storage_ext4_only.cloudlab"
+
+# Use this config only when the 04 stack driver itself runs on the CloudLab
+# client. All control traffic then stays on the experiment network and does
+# not depend on public SSH reachability for node4-node7.
+NOFDB_EVAL_CLIENT="$NOFDB_EVAL_CLIENT_IP"
+NOFDB_EVAL_SERVERS=("${NOFDB_EVAL_SERVER_IPS[@]}")
+NOFDB_EVAL_BRPC_ROCKSDB_SERVER_NODE_INDICES=(5 6 7)
+NOFDB_EVAL_04_STACK_NODES=(
+  "$NOFDB_EVAL_CLIENT"
+  "${NOFDB_EVAL_SERVERS[@]}"
+)
+
+NOFDB_EVAL_SSH_OPTS="-i $HOME/.ssh/nofdb_internal_ed25519 -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=6 -o StrictHostKeyChecking=yes"
+NOFDB_EVAL_BRPC_ROCKSDB_FORCE_BUILD=0

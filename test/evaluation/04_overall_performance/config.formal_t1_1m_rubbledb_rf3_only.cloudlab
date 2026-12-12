@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Completion config for the Experiment 04 one-thread formal RubbleDB run.
+# RF=2 is already collected; this runs only RF=3 with the same 1M load/read-run
+# and sync/durable settings.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.formal_t1_1m_rubbledb_only.cloudlab"
+
+NOFDB_EVAL_RUBBLEDB_REPLICATION_FACTORS=(3)
+
+# RF=2 already completed the RubbleDB source/YCSB preparation in this CloudLab
+# allocation.  Resume RF=3 from the topology/configuration step to avoid the
+# legacy setup's direct external SSH to node0, which is intermittently
+# unreachable in this environment and does not honor the outer ProxyJump.
+NOFDB_EVAL_RUBBLEDB_START_FROM_STEP=3

@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/../../../../setup/nofdb/smoke/config.cloudlab"
+
+NOFDB_SMOKE_ALLOWED_NODE_NAMES=(node0 node1 node2 node3)
+NOFDB_SMOKE_ALLOWED_NODE_INDICES=(0 1 2 3)
+NOFDB_SMOKE_SERVER_NODE_INDICES=(1 2 3)
+
+# T4+ queued single-NoFDB smoke uses the original topology: node0 is the NoF
+# control host, node1 is the client colocated with target0, and node2-node3 are
+# target1-target2. Keep this separate from baseline/evaluation setup state.
+NOFDB_EVAL_CLIENT="${NOFDB_EVAL_NODES[1]}"
+NOFDB_EVAL_NOF_CONTROL_HOST="${NOFDB_EVAL_NODES[0]}"
+NOFDB_EVAL_SERVERS=(
+  "${NOFDB_EVAL_NODES[1]}"
+  "${NOFDB_EVAL_NODES[2]}"
+  "${NOFDB_EVAL_NODES[3]}"
+)
+NOFDB_EVAL_SERVER_IPS=(
+  "${NOFDB_EVAL_NODE_INTERNAL_IPS[1]}"
+  "${NOFDB_EVAL_NODE_INTERNAL_IPS[2]}"
+  "${NOFDB_EVAL_NODE_INTERNAL_IPS[3]}"
+)
+
+NOFDB_EVAL_REMOTE_RPC_BUILD_DIR="${NOFDB_EVAL_REMOTE_REPO}/build/src/rpc/brpc"
+NOFDB_EVAL_REMOTE_YCSB_ROOT="${NOFDB_EVAL_REMOTE_REPO}/deps/ycsb-nofdb"
+NOFDB_EVAL_REMOTE_YCSB_BUILD_DIR="${NOFDB_EVAL_REMOTE_REPO}/build/deps/ycsb-nofdb"
+NOFDB_EVAL_YCSB_BINARY="${NOFDB_EVAL_REMOTE_YCSB_BUILD_DIR}/ycsb"
+NOFDB_EVAL_REMOTE_YCSB_QUEUED_ROOT="${NOFDB_EVAL_REMOTE_YCSB_ROOT}"
+NOFDB_EVAL_REMOTE_YCSB_QUEUED_BUILD_DIR="${NOFDB_EVAL_REMOTE_REPO}/build/deps/ycsb-nofdb-local-owner"
+NOFDB_EVAL_YCSB_QUEUED_BINARY="${NOFDB_EVAL_REMOTE_YCSB_QUEUED_BUILD_DIR}/ycsb_nofdb_local_owner"
+NOFDB_EVAL_REMOTE_DB_PATH="/tmp/nofdb_smoke_db"
+
+NOFDB_EVAL_WORKLOADS=(load)
+NOFDB_EVAL_LOAD_WORKLOAD_SPEC="workloadc_uniform"
+NOFDB_EVAL_CLIENT_THREAD_SWEEP=(1 2)
+NOFDB_EVAL_NOFDB_ASYNC_IODEPTH_SWEEP=(1 2 4 8)
+NOFDB_EVAL_SERVER_THREAD_SWEEP=(16)
+NOFDB_EVAL_KV_SIZES=(1024)
+NOFDB_EVAL_KV_SIZE=1024
+NOFDB_EVAL_KEY_OVERHEAD=24
+NOFDB_EVAL_FIELD_COUNT=1
+NOFDB_EVAL_RECORD_COUNT=100000
+NOFDB_EVAL_OPERATION_COUNT=100000
+
+# Current queued-foreground tuning isolates the foreground load/write path.
+# Set this to 0 only for an explicit async-read validation run.
+NOFDB_EVAL_NOFDB_LOAD_ONLY=1
+NOFDB_EVAL_NOFDB_LOAD_SECONDS=20
+NOFDB_EVAL_NOFDB_RUNTIME_SECONDS=20
+NOFDB_EVAL_NOFDB_DIRECT_CASE_TIMEOUT_SECONDS=220
+NOFDB_EVAL_NOFDB_DIAGNOSTICS_BUILD=0
+NOFDB_EVAL_NOFDB_DIAG_LEVEL=off
+NOFDB_EVAL_NOFDB_REQUEST_TRACE=0
+NOFDB_EVAL_NOFDB_REQUEST_TRACE_SAMPLE_RATE=1000
+NOFDB_EVAL_NOFDB_REQUEST_TRACE_MAX_EVENTS=200000
+NOFDB_EVAL_NOFDB_LOCAL_PROCESS_PROFILE=1
+NOFDB_EVAL_NOFDB_WRITE_AMPLIFICATION_STATS=1
+NOFDB_EVAL_NOFDB_IO_ENGINE_BREAKDOWN_STATS=0
+NOFDB_EVAL_NOFDB_MONITORING_PROFILE=diagnostic
+NOFDB_EVAL_NOFDB_ASYNC_BACKEND=local_owner
+NOFDB_EVAL_NOFDB_FORCE_FRESH=1
+NOFDB_EVAL_NOFDB_SERVER_SUDO=1
+NOFDB_EVAL_NOFDB_CPU_MONITOR=1
+NOFDB_EVAL_NOFDB_CPU_MONITOR_INTERVAL_SECONDS=1
+NOFDB_EVAL_NOFDB_CPU_MONITOR_MAX_SECONDS=600
+NOFDB_EVAL_NOFDB_SPDK_BDEV_MONITOR=1
+NOFDB_EVAL_NOFDB_SPDK_BDEV_MONITOR_INTERVAL_SECONDS=1
+
+NOFDB_EVAL_SERVER_STARTUP_SECONDS=20
+NOFDB_EVAL_SERVER_SETTLE_SECONDS=2
+NOFDB_EVAL_KVS_NUM=1
+# WAL segments reserve the first 4KiB for the segment control block. Keep T7/T7D
+# large enough to avoid artificial 4KiB rotation pressure, but not so large that
+# force-fresh reset spends the whole run writing zeroed WAL segments.
+NOFDB_EVAL_WAL_BUFFER_SIZE=$((256 * 1024 * 1024))
+# Target nodes use 48GiB hugepages. The client is colocated with target0, so
+# target preparation covers the client host. The client hugepage value is kept
+# for future standalone-client topologies only.
+NOFDB_EVAL_SPDK_HUGEPAGES=24576
+NOFDB_EVAL_CLIENT_SPDK_HUGEPAGES=16384
+# Keep every SPDK NVMe-oF target on one reactor core for comparable
+# server-side CPU accounting. NoFDB's default core map reserves CPU0 for the
+# colocated SPDK target, CPU1-3 for initiators, CPU6 for the current background
+# worker, and CPU12 for the owner poller.
+NOFDB_SMOKE_NVMF_CPU_MASK="${NOFDB_SMOKE_NVMF_CPU_MASK:-0x1}"
+NOFDB_SMOKE_NVMF_RESERVED_CORE_IDS="${NOFDB_SMOKE_NVMF_RESERVED_CORE_IDS:-1,2,3,6,12}"
+NOFDB_EVAL_PREPARE_NOF_COMMAND="bash ${NOFDB_EVAL_REMOTE_REPO}/test/nofdb/verification/smoke/prepare_nof_smoke_env.sh start"
+NOFDB_EVAL_CLEANUP_NOF_COMMAND="bash ${NOFDB_EVAL_REMOTE_REPO}/test/nofdb/verification/smoke/prepare_nof_smoke_env.sh stop"
+NOFDB_SMOKE_SPDK_SHM_ID=200
+# The client is colocated with target0. The local replica is attached by the
+# client through PCIe, so do not start an RDMA nvmf_tgt for that same BDF.
+NOFDB_SMOKE_SKIP_COLOCATED_TARGET_NVMF=1
+
+NOFDB_SMOKE_EXPECT_CLUSTER_USE_RDMA=0
+NOFDB_SMOKE_MIN_DATA_DEVICE_BYTES=750000000000
+NOFDB_SMOKE_NOFDB_CONFIG_HEADER="${NOFDB_EVAL_REMOTE_REPO}/deps/rocksdb-nofdb/db/nofdb/nofdb_config_default.h"
+NOFDB_SMOKE_ALLOW_UNMOUNT_PREWRITE=1
+NOFDB_SMOKE_ALLOW_WIPE_SIGNATURES=1

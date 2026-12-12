@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# Continuation config for the RubbleDB paper-current matrix after RF=2
+# threads 1 and 2 have completed in the base paper-current run.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.rubbledb_paper_current.cloudlab"
+
+NOFDB_EVAL_RUBBLEDB_REPLICATION_FACTORS=(2)
+NOFDB_EVAL_RUBBLEDB_CLIENT_THREAD_SWEEP=(4 8 16)

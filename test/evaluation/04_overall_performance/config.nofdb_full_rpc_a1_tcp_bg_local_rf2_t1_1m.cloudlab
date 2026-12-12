@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Experiment 04 NoFDB A1 TCP diagnostic: keep foreground replication normal, but
+# route background flush/compaction NoF writes to local PCIe only. This is an
+# ablation for nofdb_tcp_foreground_latency and must not be promoted to
+# paper_current.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.nofdb_full_rpc_a1_tcp_rf2_t1_1m.cloudlab"
+
+NOFDB_EVAL_NOFDB_FULL_RPC_CONFIG="$CONFIG_DIR/config.nofdb_full_rpc_a1_tcp_bg_local_rf2_t1_1m.cloudlab"
+
+NOFDB_FULL_RPC_BACKGROUND_REPLICA_MODE=local_only
+NOFDB_FULL_RPC_TCP_QOS_MODE=off
+NOFDB_FULL_RPC_TCP_QOS_CAPTURE=0
+NOFDB_FULL_RPC_TCP_QOS_CLEANUP=1

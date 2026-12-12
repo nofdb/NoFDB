@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+# Eval11 targeted NoFDB 320M recovery retest.
+#
+# This config intentionally runs only preflight/build/run.  A fresh run id only
+# contains the NoFDB 320M point, so the full collect/plot stages are left for
+# the later merge step that combines this result with the valid ext4/SPDK and
+# BlobFS data.
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# shellcheck source=config.example
+source "$SCRIPT_DIR/config.example"
+
+NOFDB_EVAL_STAGES=(
+  "stages/preflight.sh"
+  "stages/build_binaries.sh"
+  "stages/run_recovery.sh"
+)
+
+NOFDB_EVAL11_RECORD_COUNTS=(
+  320000000
+)
+
+NOFDB_EVAL11_SKIP_ROCKSDB_EXT4=1
+NOFDB_EVAL11_SKIP_ROCKSDB_BLOBFS=1
+NOFDB_EVAL11_SKIP_NOFDB=0

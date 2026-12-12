@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=config.cloudlab
+source "$CONFIG_DIR/config.cloudlab"
+
+# SPDK batch for the active 8-node performance pool. Use this config when
+# retesting SPDK NVMe-oF rows without consuming node8 through node11.
+NOFDB_EVAL_BLOCK_PROTOCOL_PAIRS=(
+  "spdk_nof_tcp|${NOFDB_EVAL_NODES[0]}|${NOFDB_EVAL_NODES[1]}|${NOFDB_EVAL_NODE_INTERNAL_IPS[1]}|spdk|${NOFDB_EVAL_SPDK_TARGET_SELECTOR}"
+  "spdk_nof_tcp|${NOFDB_EVAL_NODES[2]}|${NOFDB_EVAL_NODES[3]}|${NOFDB_EVAL_NODE_INTERNAL_IPS[3]}|spdk|${NOFDB_EVAL_SPDK_TARGET_SELECTOR}"
+  "spdk_nof_rdma|${NOFDB_EVAL_NODES[4]}|${NOFDB_EVAL_NODES[5]}|${NOFDB_EVAL_NODE_INTERNAL_IPS[5]}|spdk|${NOFDB_EVAL_SPDK_TARGET_SELECTOR}"
+  "spdk_nof_rdma|${NOFDB_EVAL_NODES[6]}|${NOFDB_EVAL_NODES[7]}|${NOFDB_EVAL_NODE_INTERNAL_IPS[7]}|spdk|${NOFDB_EVAL_SPDK_TARGET_SELECTOR}"
+)
+
+NOFDB_EVAL_BLOCK_PAIR_THREAD_ASSIGNMENTS=(
+  "pair0|1,2,3,4"
+  "pair1|5,6,7,8"
+  "pair2|1,2,3,4"
+  "pair3|5,6,7,8"
+)
+
+NOFDB_EVAL_SPDK_FORMAT_TARGET_BEFORE_SETUP="0"

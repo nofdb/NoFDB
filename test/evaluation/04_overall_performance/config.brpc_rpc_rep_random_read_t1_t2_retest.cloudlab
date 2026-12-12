@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+# Experiment 04 focused retest for the bRPC+RocksDB RPC-replication RDMA
+# baseline.  This is intentionally narrow: only random-read runs for the
+# low-concurrency points that looked irregular in the paper-current matrix.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.brpc_rocksdb_rpc_rep_rdma_pool.cloudlab"
+
+NOFDB_EVAL_BRPC_ROCKSDB_VARIANTS=(
+  brpc_rocksdb_rdma
+)
+NOFDB_EVAL_BRPC_ROCKSDB_REPLICATION_FACTORS=(2 3)
+NOFDB_EVAL_BRPC_ROCKSDB_CLIENT_THREAD_SWEEP=(1 2)
+NOFDB_EVAL_BRPC_ROCKSDB_KV_SIZES=(1024)
+NOFDB_EVAL_BRPC_ROCKSDB_RECORD_COUNT=1000000
+NOFDB_EVAL_BRPC_ROCKSDB_OPERATION_COUNT=1000000
+
+# Keep the run to the default Eval04 load + random_read sequence.
+NOFDB_EVAL_BRPC_ROCKSDB_YCSB_SEQUENCE=0
+NOFDB_EVAL_BRPC_ROCKSDB_LOAD_ONLY=0
+
+# Match the formal RPC-rep configuration: rebuild/install the upstream
+# bRPC/RocksDB artifacts on the selected RDMA pool so required shared
+# libraries are present on every node.
+NOFDB_EVAL_BRPC_ROCKSDB_FORCE_BUILD=1
+
+# The retest only needs YCSB export logs and metadata for p99 comparison.
+NOFDB_EVAL_BRPC_ROCKSDB_COLLECT_LIGHT=1

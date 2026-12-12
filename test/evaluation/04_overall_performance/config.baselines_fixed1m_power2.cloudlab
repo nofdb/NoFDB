@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+# Experiment 04 current formal baseline matrix.
+# This wrapper keeps the fixed-total 1M workload but restricts the thread sweep
+# to the paper-facing power-of-two anchors.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$CONFIG_DIR/config.baselines_fixed1m_threads1_16.cloudlab"
+
+NOFDB_EVAL_BASELINE_CLIENT_THREAD_SWEEP=(1 2 4 8 16)
+NOFDB_EVAL_RUBBLEDB_CLIENT_THREAD_SWEEP=(1 2 4 8 16)
+
+NOFDB_EVAL_RUN_NOFDB=0
+NOFDB_EVAL_RUN_BRPC_ROCKSDB_VARIANTS=0
